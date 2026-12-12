@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-12T16:01:00.608Z",
+  "updated_at": "2026-12-12T17:32:50.293Z",
   "sources": [
     "9to5Google",
     "Anthropic & Claude Radar",
@@ -11,6 +11,26 @@
     "The Verge AI"
   ],
   "items": [
+    {
+      "id": "fain_1600d5w",
+      "title": "OpenAI reportedly sees major revenue slowdown",
+      "url": "https://techcrunch.com/2026/12/12/openai-reportedly-sees-major-revenue-slowdown/",
+      "source": "TechCrunch AI",
+      "publishedAt": "2026-12-12T17:27:55.000Z",
+      "summary": "OpenAI reportedly missed most of its revenue targets in November.",
+      "analysis": "OpenAI’s reported failure to meet most of its November revenue targets signals a notable slowdown in its commercial growth. This could reflect increasing competition, market saturation, or slower enterprise adoption of its AI products. Investors and partners may now reassess the company’s near-term monetization outlook.",
+      "lang": "en"
+    },
+    {
+      "id": "fain_48sik4",
+      "title": "Samsung gears up to bring bigger batteries to Galaxy phones following silicon carbon upgrade",
+      "url": "https://9to5google.com/2026/12/12/samsung-galaxy-bigger-batteries-silicon-carbon/",
+      "source": "9to5Google",
+      "publishedAt": "2026-12-12T16:05:00.000Z",
+      "summary": "Samsung sounds like it is preparing battery upgrades for future Galaxy smartphones according to new leaks. more…",
+      "analysis": "Samsung is reportedly preparing to introduce larger-capacity batteries in future Galaxy smartphones following a transition to silicon-carbon anode technology. The upgrade could deliver significantly longer battery life without requiring thicker device designs. If the leaks are accurate, this marks a meaningful step in addressing one of the most persistent pain points for flagship users.",
+      "lang": "en"
+    },
     {
       "id": "fain_1tobv0e",
       "title": "Gemini Embedding 2: 8,192-Token Input at $0.20 a Million - OrcaRouter",
@@ -29,6 +49,16 @@
       "publishedAt": "2026-12-12T13:30:00.000Z",
       "summary": "The open beta is available to all users who want to try Android Auto’s redesign, save for a couple of restrictions. more…",
       "analysis": "Google has opened the Android Auto beta to all users as the redesigned interface rolls out, removing previous enrollment barriers. The move allows Google to gather broader feedback on visual and functional changes before the stable release. Although a few restrictions still apply, it signals confidence in the new design’s readiness for wider testing.",
+      "lang": "en"
+    },
+    {
+      "id": "fain_13fe0bk",
+      "title": "Anthropic's Dario Amodei: \"I don't think we should train Claude to take away people's agency or tell them what to do\" - CBS News",
+      "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxOYWFoVVgxRDhPRmp5ekZxZ3pRSkpEYzBsQjUtU004SWpPOXJiZHY4SFZVbHc2bWRqMmowQkZfOUlTaWJLUGo5Z2s2NUFPS2s1c2NxbkxSOC1peEM0TU45ellLUEIzNHF0elU5Vm9WQVdYTk14UTJOZEF0RGFqWDJxOW8zb0Z6QQ?oc=5",
+      "source": "Anthropic & Claude Radar",
+      "publishedAt": "2026-12-12T12:49:00.000Z",
+      "summary": "Anthropic's Dario Amodei: \"I don't think we should train Claude to take away people's agency or tell them what to do\" &nbsp;&nbsp; CBS News",
+      "analysis": "Anthropic CEO Dario Amodei stated that Claude should not be trained to strip users of their agency or dictate their actions, underscoring the company's commitment to human-centric AI design. This position highlights a growing industry focus on preserving user autonomy rather than creating overly directive or paternalistic AI systems. It reflects Anthropic's broader safety and alignment philosophy aimed at keeping humans in control of decision-making.",
       "lang": "en"
     },
     {
@@ -479,36 +509,6 @@
       "publishedAt": "2026-12-11T16:43:49.000Z",
       "summary": "Amazon has now dropped the price on the 2026 Google Home Speaker down to the lowest it has ever offered it for at $80 today, we still have Pixel Watch 5 at up to $170 off , and Google Pixel 11 Pro models at up to $450 off in new condition. Best Buy has now launched a giant gifting sale with up to 50% off , including a $400 price drop on Galaxy Z Fold 8 (or as much as $610 off open-box units), and the first deal on the ASUS Googlebook at $400 off",
       "analysis": "Amazon and Best Buy are launching major discounts on Google and Samsung hardware, with the 2026 Google Home Speaker hitting a record-low $80 and Pixel 11 Pro models seeing up to $450 off. Best Buy’s gifting sale further deepens deals, offering up to $610 off open-box Galaxy Z Fold 8 units and the first $400 discount on the ASUS Googlebook. These promotions signal aggressive holiday pricing across flagship and smart home devices.",
-      "lang": "en"
-    },
-    {
-      "id": "fain_4421ay",
-      "title": "Google Home Speaker goes on sale one more time this year",
-      "url": "https://9to5google.com/2026/12/11/google-home-speaker-back-on-sale/",
-      "source": "9to5Google",
-      "publishedAt": "2026-12-11T16:28:44.000Z",
-      "summary": "For only the second time since launch, the Google Home Speaker is on sale. more…",
-      "analysis": "The rare repeat sale of the Google Home Speaker—only the second since launch—suggests Google is clearing legacy inventory as it pivots toward the Nest ecosystem. The discount likely aims to attract budget-conscious buyers and phase out older hardware in favor of newer, more integrated smart home devices.",
-      "lang": "en"
-    },
-    {
-      "id": "fain_15ff1ke",
-      "title": "SpaceX-inspired heat pump startup raises $320M to cool data centers",
-      "url": "https://techcrunch.com/2026/12/11/spacex-inspired-heat-pump-startup-raises-320m-to-cool-data-centers/",
-      "source": "TechCrunch AI",
-      "publishedAt": "2026-12-11T16:10:27.000Z",
-      "summary": "Karman claims that its HPU, which can move 10 megawatts of heat, can replace five conventional chillers while using 10% less power.",
-      "analysis": "Karman has secured $320 million to scale its SpaceX-inspired heat pump units for data center cooling, claiming each system can move 10 megawatts of heat while replacing five conventional chillers. The technology promises roughly 10% lower power consumption, offering a significant efficiency boost for energy-intensive AI infrastructure. This investment reflects growing investor confidence in sustainable cooling solutions as data center demand continues to surge.",
-      "lang": "en"
-    },
-    {
-      "id": "fain_1fig5ob",
-      "title": "Sex, drugs, and security clearances: The trouble with nationalizing AI",
-      "url": "https://techcrunch.com/2026/12/11/sex-drugs-and-security-clearances-the-trouble-with-nationalizing-ai/",
-      "source": "TechCrunch AI",
-      "publishedAt": "2026-12-11T16:05:06.000Z",
-      "summary": "U.S. officials are exploring “soft nationalization” of AI, but foreign citizenship, drug use, and unconventional lifestyles could complicate security clearances for some of Silicon Valley’s most sought-after frontier AI researchers.",
-      "analysis": "The U.S. move toward “soft nationalization” of AI risks creating a talent bottleneck, since stringent security clearance rules could sideline many top frontier AI researchers over foreign citizenship, drug use, or unconventional lifestyles. This clash between national-security vetting and Silicon Valley’s global, non-traditional workforce may slow critical AI development amid fierce geopolitical competition. Policymakers will likely face a difficult trade-off between strict oversight and retaining access to world-class AI expertise.",
       "lang": "en"
     }
   ]
