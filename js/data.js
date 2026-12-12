@@ -84,6 +84,9 @@ export const I18N = {
     syncing: "синхронизация потока...",
     allRead: "все новости прочитаны",
     emptyFeed: "нет свежих новостей",
+    emptySource: "в этом источнике пока нет новостей",
+    allSources: "все источники",
+    sourceFilterAria: "фильтр по источнику",
     updated: "обновлено:",
     time: {
       justNow: "только что",
@@ -142,6 +145,9 @@ export const I18N = {
     syncing: "synchronizing feed...",
     allRead: "all news read",
     emptyFeed: "no recent news",
+    emptySource: "no news from this source yet",
+    allSources: "all sources",
+    sourceFilterAria: "filter by source",
     updated: "updated:",
     time: {
       justNow: "just now",
@@ -200,6 +206,9 @@ export const I18N = {
     syncing: "正在同步资讯流...",
     allRead: "所有资讯已读",
     emptyFeed: "暂无最新资讯",
+    emptySource: "该来源暂时没有资讯",
+    allSources: "全部来源",
+    sourceFilterAria: "按来源筛选",
     updated: "更新于:",
     time: {
       justNow: "刚刚",
@@ -362,6 +371,11 @@ export async function fetchAndSyncNews(cachedItems, readMap, now = Date.now(), p
     ? remoteData.updated_at
     : previousLastUpdated;
 
+  // Поле sources из data/news.json — список источников для фильтра ленты
+  const remoteSources = Array.isArray(remoteData.sources)
+    ? remoteData.sources.filter(source => typeof source === "string" && source.trim() !== "")
+    : [];
+
   saveJson(getCacheKey(STORAGE_KEYS.ITEMS_BASE, lang), updatedItems);
   saveJson(STORAGE_KEYS.READ_IDS, readMap);
   try {
@@ -370,7 +384,7 @@ export async function fetchAndSyncNews(cachedItems, readMap, now = Date.now(), p
     }
   } catch {}
 
-  return { updatedItems, lastUpdated };
+  return { updatedItems, lastUpdated, sources: remoteSources };
 }
 
 export function markNewsIdAsRead(id) {
@@ -413,6 +427,42 @@ function filterRecentItems(items, now) {
     const timestamp = new Date(item.publishedAt).getTime();
     return !Number.isNaN(timestamp) && (now - timestamp) <= THIRTY_DAYS_MS;
   });
+}
+
+// ---------- Фильтр ленты по источнику ----------
+
+// value-маркер опции «все источники» в select фильтра
+export const ALL_SOURCES_VALUE = "all";
+
+// Список источников строится из данных, без хардкода: объединяем поле sources
+// из data/news.json и источники реально загруженных item (кэш может отличаться).
+export function collectSources(items, knownSources = []) {
+  const sources = new Set();
+
+  for (const source of Array.isArray(knownSources) ? knownSources : []) {
+    if (typeof source === "string" && source.trim() !== "") sources.add(source);
+  }
+
+  for (const item of Array.isArray(items) ? items : []) {
+    if (item && typeof item.source === "string" && item.source.trim() !== "") {
+      sources.add(item.source);
+    }
+  }
+
+  // Та же сортировка, что и в scripts/update_news.mjs
+  return Array.from(sources).sort();
+}
+
+// Фильтрация ленты по выбранному источнику.
+// ALL_SOURCES_VALUE / пустое значение — вся лента без фильтра.
+export function filterBySource(items, source) {
+  if (!Array.isArray(items)) return [];
+
+  if (typeof source !== "string" || source === "" || source === ALL_SOURCES_VALUE) {
+    return items.slice();
+  }
+
+  return items.filter(item => item && item.source === source);
 }
 
 function cleanOldReadIds(readMap, now) {

@@ -1,6 +1,56 @@
-import { markNewsIdAsRead, t } from "./data.js";
+import { ALL_SOURCES_VALUE, markNewsIdAsRead, t } from "./data.js";
 
 const BUCKET_KEYS = ["today", "yesterday", "week", "month"];
+
+// ---------- Фильтр ленты по источнику ----------
+
+export function getSourceFilterValue() {
+  const select = document.getElementById("source-filter");
+  if (!select || typeof select.value !== "string" || select.value === "") {
+    return ALL_SOURCES_VALUE;
+  }
+  return select.value;
+}
+
+// Перестраивает опции select из данных (createElement/textContent — в названиях
+// источников встречается «&»). Текущий выбор сохраняется, если источник ещё есть
+// в списке, иначе сбрасывается на «все источники». Возвращает фактический выбор.
+export function populateSourceFilter(sources, dict = t()) {
+  const select = document.getElementById("source-filter");
+  if (!select) return ALL_SOURCES_VALUE;
+
+  const previousValue = getSourceFilterValue();
+  const sourceList = Array.isArray(sources) ? sources : [];
+
+  select.innerHTML = "";
+
+  const allOption = document.createElement("option");
+  allOption.value = ALL_SOURCES_VALUE;
+  allOption.textContent = dict.allSources;
+  select.appendChild(allOption);
+
+  for (const source of sourceList) {
+    const option = document.createElement("option");
+    option.value = source;
+    option.textContent = source;
+    select.appendChild(option);
+  }
+
+  // Выбирать нечего (сид с пустым news.json) — скрываем фильтр
+  select.hidden = sourceList.length === 0;
+
+  const selected = sourceList.includes(previousValue) ? previousValue : ALL_SOURCES_VALUE;
+  select.value = selected;
+  return selected;
+}
+
+// Пустое состояние: в выбранном источнике нет новостей
+export function showEmptySourceStatus() {
+  const feedEl = document.getElementById("news-feed");
+  if (!feedEl) return;
+  const dict = t();
+  feedEl.innerHTML = `<div class="status-line">${dict.emptySource}</div>`;
+}
 
 export function renderFeed(allItems, readMap) {
   const feedEl = document.getElementById("news-feed");
