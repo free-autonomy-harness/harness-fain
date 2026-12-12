@@ -423,6 +423,27 @@ html, body {
   letter-spacing: 0.08em;
 }
 
+/* Фильтр ленты по источнику (select над лентой) */
+.source-filter {
+  margin-bottom: 30px;
+}
+
+.source-filter select {
+  width: 100%;
+  font-size: 0.8rem;
+  letter-spacing: 0.05em;
+  text-transform: lowercase;
+  color: var(--text-muted);
+}
+
+.source-filter select:focus {
+  color: var(--text-main);
+}
+
+.source-filter select[hidden] {
+  display: none;
+}
+
 /* Страница настроек */
 .settings-block {
   padding: 22px 0;
