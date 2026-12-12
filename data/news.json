@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-12T17:32:50.293Z",
+  "updated_at": "2026-12-12T19:25:56.426Z",
   "sources": [
     "9to5Google",
     "Anthropic & Claude Radar",
@@ -12,6 +12,36 @@
   ],
   "items": [
     {
+      "id": "fain_145ykk8",
+      "title": "Gemini Live redesign now lets you talk and type in real time",
+      "url": "https://9to5google.com/2026/12/12/gemini-live-redesign-type-talk/",
+      "source": "9to5Google",
+      "publishedAt": "2026-12-12T19:14:06.000Z",
+      "summary": "Besides a new model and icon, Google is now rolling out a redesign of Gemini Live inside the Gemini app. more…",
+      "analysis": "Google is rolling out a redesigned Gemini Live within the Gemini app, introducing real-time simultaneous voice and text input alongside a new model and icon. This update makes interactions more flexible by letting users switch between speaking and typing without interruption. It signals Google’s push to make its AI assistant more natural and multimodal for everyday use.",
+      "lang": "en"
+    },
+    {
+      "id": "fain_1yj6m4n",
+      "title": "Researchers derailed AI cyberattacks with video games",
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1055420/researchers-derailed-ai-cyberattacks-with-video-games",
+      "source": "The Verge AI",
+      "publishedAt": "2026-12-12T19:13:02.000Z",
+      "summary": "Security firm Tracebit demonstrated that, in some cases, video games could distract AI agents tasked with executing cyberattacks. In an experimental setting, researchers asked several agents to perform a security assessment of a vulnerable AWS environment. But the researchers left roadblocks in their way, in the form of games modeled on Tetris, Space Invaders, Breakout, […]",
+      "analysis": "Tracebit researchers found that simple video games can act as effective cognitive distractions, derailing AI agents assigned to conduct cyberattacks on AWS environments. By introducing Tetris- and Space Invaders-style roadblocks, they diverted agent attention away from security assessment tasks. The experiment suggests that interactive decoys may serve as a novel defense against autonomous AI-driven threats.",
+      "lang": "en"
+    },
+    {
+      "id": "fain_wlvmh1",
+      "title": "Ex-OpenAI and Anthropic safety insiders turn to lawmakers to rein in former employers",
+      "url": "https://techcrunch.com/2026/12/12/ex-openai-and-anthropic-safety-insiders-turn-to-lawmakers-to-rein-in-former-employers/",
+      "source": "TechCrunch AI",
+      "publishedAt": "2026-12-12T18:00:00.000Z",
+      "summary": "Former OpenAI and Anthropic safety employees are pushing for legislation to slow frontier AI development, citing concerns that competitive pressures inside the labs have undermined efforts to ensure AI safety.",
+      "analysis": "Former safety employees from OpenAI and Anthropic are urging lawmakers to impose legislation that would slow frontier AI development, arguing that internal competitive pressures have compromised safety efforts at their former labs. This marks an unusual shift from industry self-regulation to direct political intervention by insiders with firsthand knowledge of the risks. The move could accelerate government oversight of advanced AI and heighten tensions between commercial innovation and safety priorities.",
+      "lang": "en"
+    },
+    {
       "id": "fain_1600d5w",
       "title": "OpenAI reportedly sees major revenue slowdown",
       "url": "https://techcrunch.com/2026/12/12/openai-reportedly-sees-major-revenue-slowdown/",
@@ -19,6 +49,16 @@
       "publishedAt": "2026-12-12T17:27:55.000Z",
       "summary": "OpenAI reportedly missed most of its revenue targets in November.",
       "analysis": "OpenAI’s reported failure to meet most of its November revenue targets signals a notable slowdown in its commercial growth. This could reflect increasing competition, market saturation, or slower enterprise adoption of its AI products. Investors and partners may now reassess the company’s near-term monetization outlook.",
+      "lang": "en"
+    },
+    {
+      "id": "fain_13m5bzz",
+      "title": "OpenAI’s new water and power numbers are missing the big picture",
+      "url": "https://www.theverge.com/report/1055225/openai-chatgpt-water-electricity-disclosures",
+      "source": "The Verge AI",
+      "publishedAt": "2026-12-12T17:24:57.000Z",
+      "summary": "OpenAI is measuring its environmental impact in sesame seeds and seconds of TV watched, not the toll data centers actually take in communities. In a new technical report and blog post published this week, OpenAI revealed that a single ChatGPT query uses a median 0.33 watt-hours of energy - or roughly 15 seconds of television […]",
+      "analysis": "OpenAI’s new environmental metrics frame AI energy use in relatable terms like seconds of TV, but they obscure the broader strain data centers place on local power grids and communities. By focusing on per-query watt-hours, the company downplays cumulative infrastructure impacts and water consumption at scale. The disclosure offers transparency on efficiency while sidestepping the systemic environmental costs of its expanding operations.",
       "lang": "en"
     },
     {
@@ -469,46 +509,6 @@
       "publishedAt": "2026-12-11T16:59:34.000Z",
       "summary": "Another version of the Moto Buds Loop earbuds is coming next year from Motorola, equipped with a camera in each bud. You’re right – it’s probably for AI. more…",
       "analysis": "Motorola is reportedly planning to add tiny cameras to each earbud in its next Moto Buds Loop model, signaling a push toward wearable AI and contextual awareness. The cameras could enable real-time visual processing, object recognition, or hands-free interaction without relying on a smartphone. This reflects a broader trend of embedding sensors directly into hearables to make AI assistants more proactive and environment-aware.",
-      "lang": "en"
-    },
-    {
-      "id": "fain_1oqbgti",
-      "title": "Google Launches Gemini Transcribe 1 and Transcribe Live 1 to Upgrade Voice Agents and Captions - eWeek",
-      "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE1RTzF3amgwb2Z5WlY4aGZFQXY4c2FPYTFvZFB6MXN0cnlkV05VR0xaejE1Wi1GZDNyS2tyYUxyWkhNOHZOelByQUFCWlF5c3loby05aGkzZVdOVV9KN0ZrZUlSZHU3eGJ6X2x3MThn?oc=5",
-      "source": "Gemini & Frontier Radar",
-      "publishedAt": "2026-12-11T16:49:41.000Z",
-      "summary": "Google Launches Gemini Transcribe 1 and Transcribe Live 1 to Upgrade Voice Agents and Captions &nbsp;&nbsp; eWeek",
-      "analysis": "Google has introduced Gemini Transcribe 1 and Transcribe Live 1, two new speech-to-text models designed to enhance voice agents and real-time captions. The launch signals deeper integration of Gemini’s multimodal capabilities into enterprise and consumer communication tools. This move intensifies competition in the AI transcription market by offering lower latency and higher accuracy for live and recorded audio.",
-      "lang": "en"
-    },
-    {
-      "id": "fain_8zzbb7",
-      "title": "Anthropic CEO says early fears about AI threats are becoming reality - Anadolu Ajansı",
-      "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPSDFoaHVxS1dsOHZ6NXBaZVdHNGw3a0ktYmJjYlJFRDJ2Zk9TZTZETVJidHF0dmVrV0JHMDFLTnJFZEVmeTU0Mkx3Q3hMSzZrdi1ua1RuN1lMQ0t4SW9WblpoRG1YRVlIVS1YLTlwcm4yVDNsc0dWS1RQM2ZmbEJGYjVPQTBoX2x5aEdsdTlxbU5XQWhWSld1Z1NyZFBDY3pLMEgwdGN3?oc=5",
-      "source": "Anthropic & Claude Radar",
-      "publishedAt": "2026-12-11T16:47:55.000Z",
-      "summary": "Anthropic CEO says early fears about AI threats are becoming reality &nbsp;&nbsp; Anadolu Ajansı",
-      "analysis": "Anthropic’s CEO warns that early concerns about AI risks are materializing as models grow more capable, underscoring growing alignment and safety challenges. This highlights the urgent need for robust governance, oversight, and technical safeguards before advanced systems become harder to control. The statement reflects a shift in the industry from hypothetical threats to tangible, present-day risks.",
-      "lang": "en"
-    },
-    {
-      "id": "fain_63ydtv",
-      "title": "Anthropic CEO says early fears about AI threats are becoming reality - Anadolu Ajansı",
-      "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxNMUM0WUhBUkpfUEQ1X0xlU2dIQ1k3ZXBHRE85bE9iOXhKZmtndGhyaEtTOFVRX1hyWV9wWDAxRVlvRnRHT0lsWG5KSmlDNXlzSzdhYWdaRjNiVXkwS2dsVm9zRFpBUmVlRjlkaTQ1SmFUYWVBVkxtQmNnSHZ1VjVITmYxalUtRVpLMUpLTmROSENIRmMxR3FHOEU2LXZvcVVhejZyZ09PZ0V0Zkk?oc=5",
-      "source": "Anthropic & Claude Radar",
-      "publishedAt": "2026-12-11T16:47:44.000Z",
-      "summary": "Anthropic CEO says early fears about AI threats are becoming reality &nbsp;&nbsp; Anadolu Ajansı",
-      "analysis": "The Anthropic CEO’s warning suggests that long-standing fears about AI threats are shifting from hypothetical concerns to tangible realities as systems grow more capable. This highlights the pressing need for stronger alignment research, safety standards, and regulatory oversight. Without timely intervention, the gap between AI capabilities and safeguards may continue to widen.",
-      "lang": "en"
-    },
-    {
-      "id": "fain_1t8h5nc",
-      "title": "Deals: Google Home Speaker $80, Galaxy Z Fold 8 up to $610 off, ASUS Googlebook $400 off, Nothing, more",
-      "url": "https://9to5google.com/2026/12/11/deals-google-home-speaker-galaxy-z-fold-8-googlebook/",
-      "source": "9to5Google",
-      "publishedAt": "2026-12-11T16:43:49.000Z",
-      "summary": "Amazon has now dropped the price on the 2026 Google Home Speaker down to the lowest it has ever offered it for at $80 today, we still have Pixel Watch 5 at up to $170 off , and Google Pixel 11 Pro models at up to $450 off in new condition. Best Buy has now launched a giant gifting sale with up to 50% off , including a $400 price drop on Galaxy Z Fold 8 (or as much as $610 off open-box units), and the first deal on the ASUS Googlebook at $400 off",
-      "analysis": "Amazon and Best Buy are launching major discounts on Google and Samsung hardware, with the 2026 Google Home Speaker hitting a record-low $80 and Pixel 11 Pro models seeing up to $450 off. Best Buy’s gifting sale further deepens deals, offering up to $610 off open-box Galaxy Z Fold 8 units and the first $400 discount on the ASUS Googlebook. These promotions signal aggressive holiday pricing across flagship and smart home devices.",
       "lang": "en"
     }
   ]
