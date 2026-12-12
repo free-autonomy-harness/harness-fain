@@ -504,6 +504,177 @@ select:focus {
   display: none;
 }
 
+/* Аккордеон секций настроек */
+.accordion-section {
+  padding: 0;
+}
+
+.accordion-btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  background: transparent;
+  border: none;
+  padding: 22px 0;
+  font-family: inherit;
+  font-size: 0.92rem;
+  color: var(--text-main);
+  letter-spacing: 0.14em;
+  text-transform: lowercase;
+  text-align: left;
+  cursor: pointer;
+  transition: color 0.15s ease;
+}
+
+.accordion-btn:hover {
+  color: var(--text-hover);
+}
+
+.accordion-btn:focus-visible {
+  outline: 1px solid var(--text-dim);
+  outline-offset: 2px;
+}
+
+.accordion-title {
+  pointer-events: none;
+}
+
+.accordion-chevron {
+  width: 8px;
+  height: 8px;
+  margin-left: 12px;
+  flex-shrink: 0;
+  border-right: 1px solid var(--text-dim);
+  border-bottom: 1px solid var(--text-dim);
+  transform: rotate(45deg);
+  transition: transform 0.28s cubic-bezier(0.4, 0, 0.2, 1), border-color 0.15s ease;
+}
+
+.accordion-btn:hover .accordion-chevron {
+  border-color: var(--text-main);
+}
+
+.accordion-btn[aria-expanded="true"] .accordion-chevron {
+  transform: rotate(-135deg);
+}
+
+.accordion-panel {
+  overflow: hidden;
+  max-height: 0;
+  opacity: 0;
+  transition:
+    max-height 0.32s cubic-bezier(0.4, 0, 0.2, 1),
+    opacity 0.24s ease;
+}
+
+.accordion-panel--open {
+  max-height: 1200px;
+  opacity: 1;
+}
+
+.accordion-panel-content {
+  padding: 4px 0 22px;
+}
+
+/* Комбобоксы настроек */
+.combobox-wrapper {
+  position: relative;
+  margin-bottom: 18px;
+}
+
+.accordion-panel-content .combobox-wrapper:last-child {
+  margin-bottom: 0;
+}
+
+.combobox-trigger {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  background-color: var(--analysis-bg);
+  color: var(--text-main);
+  border: 1px solid var(--border-subtle);
+  padding: 10px 12px;
+  font-family: inherit;
+  font-size: 0.84rem;
+  letter-spacing: 0.06em;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.15s ease;
+}
+
+.combobox-trigger:hover,
+.combobox-trigger[aria-expanded="true"] {
+  border-color: var(--text-dim);
+}
+
+.combobox-trigger:focus-visible {
+  outline: 1px solid var(--text-dim);
+  outline-offset: 2px;
+}
+
+.combobox-label-text {
+  color: var(--text-dim);
+  font-size: 0.78rem;
+  letter-spacing: 0.14em;
+  text-transform: lowercase;
+  white-space: nowrap;
+}
+
+.combobox-value {
+  color: var(--text-main);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.combobox-listbox {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  right: 0;
+  z-index: 20;
+  background-color: var(--analysis-bg);
+  border: 1px solid var(--border-subtle);
+  opacity: 0;
+  transform: translateY(-4px);
+  transition: opacity 0.18s ease, transform 0.18s ease;
+  pointer-events: none;
+}
+
+.combobox-listbox--open {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.combobox-option {
+  padding: 9px 12px;
+  font-size: 0.84rem;
+  color: var(--text-muted);
+  letter-spacing: 0.06em;
+  cursor: pointer;
+  transition: color 0.12s ease, background-color 0.12s ease;
+}
+
+.combobox-option:hover {
+  color: var(--text-main);
+  background-color: var(--border-subtle);
+}
+
+.combobox-option[aria-selected="true"] {
+  color: var(--text-main);
+  background-color: var(--border-subtle);
+}
+
+/* Поле кастомного CSS — компактный редактор, а не две строки по умолчанию */
+.custom-css-area {
+  min-height: 110px;
+  resize: vertical;
+}
+
 /* Футер */
 .site-footer {
   margin-top: 64px;
