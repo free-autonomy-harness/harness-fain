@@ -1,4 +1,4 @@
-import { markNewsIdAsRead, t } from "./data.js";
+import { ALL_SOURCES_OPTION_VALUE, markNewsIdAsRead, normalizeSelectedSource, t } from "./data.js";
 
 const BUCKET_KEYS = ["today", "yesterday", "week", "month"];
 
@@ -66,6 +66,61 @@ export function showEmptyFeedStatus() {
     const dict = t();
     feedEl.innerHTML = `<div class="status-line">${dict.emptyFeed}</div>`;
   }
+}
+
+// Наполняет select фильтра источниками из данных (без хардкода) и сохраняет выбор пользователя
+export function renderSourceFilter(availableSources, selectedValue, onChange) {
+  const select = document.getElementById("source-filter");
+  const toolbar = document.getElementById("feed-toolbar");
+  if (!select || !toolbar) return;
+
+  const dict = t();
+  const sources = Array.isArray(availableSources) ? availableSources : [];
+  const previousValue = select.value;
+
+  select.innerHTML = "";
+
+  const allOption = document.createElement("option");
+  allOption.value = ALL_SOURCES_OPTION_VALUE;
+  allOption.textContent = dict.allSources;
+  select.appendChild(allOption);
+
+  for (const source of sources) {
+    const option = document.createElement("option");
+    option.value = source;
+    option.textContent = source;
+    select.appendChild(option);
+  }
+
+  select.setAttribute("aria-label", dict.sourceFilterAria);
+  select.setAttribute("title", dict.sourceFilterAria);
+
+  // Источников нет (пустая сид-лента) — скрываем фильтр целиком
+  toolbar.hidden = sources.length === 0;
+  if (sources.length === 0) return;
+
+  // Выбор пользователя сохраняется, если источник ещё доступен, иначе — «Все источники»
+  select.value = normalizeSelectedSource(selectedValue ?? previousValue, sources);
+
+  if (typeof onChange === "function" && !select.dataset.changeBound) {
+    select.addEventListener("change", () => onChange(select.value));
+    select.dataset.changeBound = "true";
+  }
+}
+
+// Пустое состояние для выбранного источника без новостей
+export function showSourceEmptyStatus(sourceName) {
+  const feedEl = document.getElementById("news-feed");
+  if (!feedEl) return;
+
+  const dict = t();
+  const template = dict.sourceEmpty || "в источнике «{source}» пока нет новостей";
+
+  feedEl.innerHTML = "";
+  const line = document.createElement("div");
+  line.className = "status-line";
+  line.textContent = template.replace("{source}", sourceName);
+  feedEl.appendChild(line);
 }
 
 export function updateFooterTimestamp(isoDate) {

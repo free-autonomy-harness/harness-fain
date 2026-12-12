@@ -44,6 +44,54 @@ export function updateAccordionState(openSections, id, shouldOpen) {
   return sections.filter(sectionId => sectionId !== id);
 }
 
+// Значение опции «Все источники» в фильтре ленты
+export const ALL_SOURCES_OPTION_VALUE = "__all__";
+
+function isValidSourceName(value) {
+  return typeof value === "string" && value.trim() !== "";
+}
+
+// Уникальный отсортированный список источников: из элементов ленты + поле sources из data/news.json
+export function collectSources(items, knownSources = []) {
+  const found = new Set();
+
+  if (Array.isArray(items)) {
+    for (const item of items) {
+      if (item && isValidSourceName(item.source)) found.add(item.source);
+    }
+  }
+  if (Array.isArray(knownSources)) {
+    for (const source of knownSources) {
+      if (isValidSourceName(source)) found.add(source);
+    }
+  }
+
+  return Array.from(found).sort((a, b) => a.localeCompare(b));
+}
+
+// Фильтрация ленты по источнику; пустое значение или ALL — вся лента
+export function filterItemsBySource(items, source) {
+  if (!Array.isArray(items)) return [];
+  if (!isValidSourceName(source) || source === ALL_SOURCES_OPTION_VALUE) {
+    return [...items];
+  }
+  return items.filter(item => item && item.source === source);
+}
+
+// Выбранный источник актуален? Иначе мягкий откат на «Все источники»
+export function normalizeSelectedSource(value, availableSources = []) {
+  if (
+    typeof value === "string" &&
+    value !== "" &&
+    value !== ALL_SOURCES_OPTION_VALUE &&
+    Array.isArray(availableSources) &&
+    availableSources.includes(value)
+  ) {
+    return value;
+  }
+  return ALL_SOURCES_OPTION_VALUE;
+}
+
 export function migrateCacheIfNeeded() {
   const lang = getUserLang();
   
@@ -84,6 +132,9 @@ export const I18N = {
     syncing: "синхронизация потока...",
     allRead: "все новости прочитаны",
     emptyFeed: "нет свежих новостей",
+    allSources: "все источники",
+    sourceFilterAria: "Фильтр ленты по источнику",
+    sourceEmpty: "в источнике «{source}» пока нет новостей",
     updated: "обновлено:",
     time: {
       justNow: "только что",
@@ -142,6 +193,9 @@ export const I18N = {
     syncing: "synchronizing feed...",
     allRead: "all news read",
     emptyFeed: "no recent news",
+    allSources: "all sources",
+    sourceFilterAria: "Filter feed by source",
+    sourceEmpty: "no news from {source} yet",
     updated: "updated:",
     time: {
       justNow: "just now",
@@ -200,6 +254,9 @@ export const I18N = {
     syncing: "正在同步资讯流...",
     allRead: "所有资讯已读",
     emptyFeed: "暂无最新资讯",
+    allSources: "全部来源",
+    sourceFilterAria: "按来源筛选资讯",
+    sourceEmpty: "「{source}」暂无资讯",
     updated: "更新于:",
     time: {
       justNow: "刚刚",
@@ -361,6 +418,9 @@ export async function fetchAndSyncNews(cachedItems, readMap, now = Date.now(), p
   const lastUpdated = typeof remoteData.updated_at === "string"
     ? remoteData.updated_at
     : previousLastUpdated;
+  const sources = Array.isArray(remoteData.sources)
+    ? remoteData.sources.filter(isValidSourceName)
+    : [];
 
   saveJson(getCacheKey(STORAGE_KEYS.ITEMS_BASE, lang), updatedItems);
   saveJson(STORAGE_KEYS.READ_IDS, readMap);
@@ -370,7 +430,7 @@ export async function fetchAndSyncNews(cachedItems, readMap, now = Date.now(), p
     }
   } catch {}
 
-  return { updatedItems, lastUpdated };
+  return { updatedItems, lastUpdated, sources };
 }
 
 export function markNewsIdAsRead(id) {

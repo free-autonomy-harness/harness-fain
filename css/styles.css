@@ -289,6 +289,24 @@ html, body {
   user-select: none;
 }
 
+/* Фильтр ленты по источнику */
+.feed-toolbar {
+  display: flex;
+  justify-content: center;
+  margin: 4px 0 30px;
+}
+
+/* Атрибут hidden должен побеждать display:flex выше */
+.feed-toolbar[hidden] {
+  display: none;
+}
+
+.feed-toolbar .source-filter {
+  width: 100%;
+  max-width: 360px;
+  text-overflow: ellipsis;
+}
+
 /* Карточка новости */
 .news-item {
   padding: 18px 0 20px;

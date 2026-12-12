@@ -53,6 +53,13 @@
       </div>
     </header>
 
+    <!-- Фильтр ленты по источнику (наполняется из data/news.json в js/feed.js) -->
+    <div id="feed-toolbar" class="feed-toolbar" hidden>
+      <select id="source-filter" class="source-filter" aria-label="Фильтр ленты по источнику">
+        <option value="__all__">все источники</option>
+      </select>
+    </div>
+
     <section id="news-feed" class="news-feed" aria-live="polite">
       <div id="initial-status" class="status-line">синхронизация потока...</div>
     </section>
