@@ -227,6 +227,12 @@ function renderOtherSection(prefs, dict) {
   cssLabel.textContent = dict.settings.customCssLabel;
   wrapper.appendChild(cssLabel);
 
+  // Custom CSS hint
+  const cssHint = document.createElement("p");
+  cssHint.className = "settings-hint";
+  cssHint.textContent = dict.settings.customCssHint;
+  wrapper.appendChild(cssHint);
+
   // Custom CSS textarea
   const textarea = document.createElement("textarea");
   textarea.className = "custom-css-area";
@@ -339,7 +345,7 @@ function createCombobox({ id, label, options, currentValue, onChange }) {
     optionEl.setAttribute("data-value", opt.value);
     optionEl.textContent = opt.label;
     optionEl.addEventListener("click", () => {
-      selectOption(trigger, listbox, optionEl, opt.value, onChange);
+      selectOption(optionEl, opt.value);
     });
     listbox.appendChild(optionEl);
   });
@@ -367,6 +373,7 @@ function createCombobox({ id, label, options, currentValue, onChange }) {
     if (!isOpen) return;
     isOpen = false;
     trigger.setAttribute("aria-expanded", "false");
+    trigger.removeAttribute("aria-activedescendant");
     listbox.classList.remove("combobox-listbox--open");
     const handleTransitionEnd = () => {
       listbox.hidden = true;
@@ -393,6 +400,9 @@ function createCombobox({ id, label, options, currentValue, onChange }) {
       return;
     }
 
+    // Событие доходит и до триггера, и до document — обрабатываем один раз
+    e.stopPropagation();
+
     const options = listbox.querySelectorAll(".combobox-option");
     const currentSelected = listbox.querySelector('[aria-selected="true"]');
     let currentIndex = Array.from(options).indexOf(currentSelected);
@@ -405,14 +415,15 @@ function createCombobox({ id, label, options, currentValue, onChange }) {
         trigger.focus();
         break;
       case "Enter":
-      case " ":
+      case " ": {
         e.preventDefault();
         const activeId = trigger.getAttribute("aria-activedescendant");
         const activeOption = activeId ? document.getElementById(activeId) : currentSelected;
         if (activeOption) {
-          selectOption(trigger, listbox, activeOption, activeOption.dataset.value, onChange);
+          selectOption(activeOption, activeOption.dataset.value);
         }
         break;
+      }
       case "ArrowDown":
         e.preventDefault();
         currentIndex = Math.min(currentIndex + 1, options.length - 1);
@@ -445,6 +456,25 @@ function createCombobox({ id, label, options, currentValue, onChange }) {
     }
   });
 
+  // Выбор опции: обновляем отметки, значение, состояние и закрываем список.
+  // Локальная функция — иначе removeEventListener в closeListbox получит
+  // не те ссылки и слушатели document утекут после выбора мышью.
+  function selectOption(optionEl, value) {
+    listbox.querySelectorAll(".combobox-option").forEach(opt => {
+      opt.setAttribute("aria-selected", "false");
+    });
+    optionEl.setAttribute("aria-selected", "true");
+
+    const valueEl = trigger.querySelector(".combobox-value");
+    if (valueEl) {
+      valueEl.textContent = optionEl.textContent;
+    }
+
+    onChange(value);
+    closeListbox();
+    trigger.focus();
+  }
+
   trigger.addEventListener("keydown", handleKeydown);
 
   wrapper.appendChild(trigger);
@@ -452,40 +482,6 @@ function createCombobox({ id, label, options, currentValue, onChange }) {
 
   return wrapper;
 }
-
-function selectOption(trigger, listbox, optionEl, value, onChange) {
-  // Update aria-selected
-  listbox.querySelectorAll(".combobox-option").forEach(opt => {
-    opt.setAttribute("aria-selected", "false");
-  });
-  optionEl.setAttribute("aria-selected", "true");
-
-  // Update trigger value display
-  const valueEl = trigger.querySelector(".combobox-value");
-  if (valueEl) {
-    valueEl.textContent = optionEl.textContent;
-  }
-
-  // Call onChange
-  onChange(value);
-
-  // Close and return focus
-  trigger.setAttribute("aria-expanded", "false");
-  trigger.removeAttribute("aria-activedescendant");
-  listbox.classList.remove("combobox-listbox--open");
-  const handleTransitionEnd = () => {
-    listbox.hidden = true;
-    listbox.removeEventListener("transitionend", handleTransitionEnd);
-  };
-  listbox.addEventListener("transitionend", handleTransitionEnd);
-  document.removeEventListener("click", handleClickOutside);
-  document.removeEventListener("keydown", handleKeydown);
-  trigger.focus();
-}
-
-// Need to reference these for the close handler
-let handleClickOutside = () => {};
-let handleKeydown = () => {};
 
 function updateComboboxValue(id, value, dict) {
   const trigger = document.getElementById(`combobox-trigger-${id}`);
